@@ -1,6 +1,6 @@
 module _XRTInternal
 
-using LazyJSON
+using JSON
 using DocStringExtensions
 using PrettyTables
 import ..XRTWrap

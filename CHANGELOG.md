@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## v0.3.0
+
+- Replace LazyJSON.jl with JSON.jl 1.x. Device reports and `get_kernel_info`/`get_system_info`
+  now return `JSON.Object`s and `Vector{Any}`s instead of LazyJSON types
+- Require PrettyTables.jl 3.1 instead of 2. The printed tables look the same as before
+- Require Julia 1.10, as PrettyTables.jl 3 does
+
 ## v0.2.3
 
 - Fixes in xrt_cxxwrap for XRT +2.20 and Windows

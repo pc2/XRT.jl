@@ -34,9 +34,21 @@ end
     @test xd1.max_clock_frequency_mhz === nothing || typeof(xd1.max_clock_frequency_mhz) == UInt64
     @test typeof(xd1.name) <: AbstractString
     @test xd1.nodma === nothing || typeof(xd1.nodma) == Bool
-    @test typeof(xd1.electrical.electrical) <: LazyJSON.Object
+    @test typeof(xd1.electrical.electrical) <: JSON.Object
 
     uuid = XRT.get_xclbin_uuid(; device=xd1)
     @test typeof(uuid) == XRT.XRTWrap.UUIDAllocated
 
+end
+
+@devices_testset 1 "Printing" begin
+    xd1 = XRT.device(1)
+    @test occursin(string(xd1), sprint(show, MIME"text/plain"(), xd1))
+    @test occursin("Power Consumption:", sprint(show, MIME"text/plain"(), xd1.electrical))
+    @test occursin("Version", sprint(show, MIME"text/plain"(), xd1.host))
+    # Tables are cropped to the display only for a limited `io`.
+    limited = sprint(show, MIME"text/plain"(), xd1.host; context = (:limit => true, :displaysize => (24, 40)))
+    @test all(line -> textwidth(line) <= 40, split(limited, '\n'))
+    unlimited = sprint(show, MIME"text/plain"(), xd1.host)
+    @test any(line -> textwidth(line) > 40, split(unlimited, '\n'))
 end

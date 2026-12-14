@@ -1,6 +1,6 @@
 const path = "../examples/stream/build_$(XRT.emulation_mode())/stream.xclbin"
 
-function comparekeys(dict1::LazyJSON.Object, dict2::LazyJSON.Object)
+function comparekeys(dict1::JSON.Object, dict2::JSON.Object)
     !(0 in (keys(dict1) .== keys(dict2)))
 end
 

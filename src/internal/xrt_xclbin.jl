@@ -43,7 +43,7 @@ function draw_kernel_streams(xclbin::XRT.Xclbin, filter::AbstractString=""; io::
     cu_width = length(CU_TITLE) + 2
     mem_width = length(MEM_TITLE) + 2
 
-    system_metadata = LazyJSON.parse(XRT.get_section_string(xclbin.path, XRT.SectionType.SYSTEM_METADATA))
+    system_metadata = JSON.parse(XRT.get_section_string(xclbin.path, XRT.SectionType.SYSTEM_METADATA))
     all_kernels = Vector{GraphKernel}()
     
     for (idx, kernel) in enumerate(xclbin.kernels)

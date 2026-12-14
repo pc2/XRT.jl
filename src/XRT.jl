@@ -1,7 +1,7 @@
 module XRT
 
 using Reexport
-using LazyJSON
+using JSON
 using DocStringExtensions
 using PkgVersion
 using Preferences

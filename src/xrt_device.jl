@@ -33,36 +33,36 @@ The fields return always the up-to-date values.
 **`offline`** indicates whether the device is offline.
 
 **`electrical`** information about electrical and power sensors.
-Returns as a `LazyJSON` object.
+Returns as a `JSON.Object`.
 
 **`thermal`** information about thermal sensors.
-Returns as a `LazyJSON` object.
+Returns as a `JSON.Object`.
 
 **`mechanical`** information about mechanical sensors.
-Returns as a `LazyJSON` object.
+Returns as a `JSON.Object`.
 
 **`memory`** information about device memory.
-Returns as a `LazyJSON` object.
+Returns as a `JSON.Object`.
 
-**`platform`** is a `LazyJSON` object that contains information about platforms flashed on the device.
+**`platform`** is a `JSON.Object` that contains information about platforms flashed on the device.
 
 **`pcie_info`** information about PCIe.
-Returns as a `LazyJSON` object.
+Returns as a `JSON.Object`.
 
 **`host`** is host information.
-Returns as a `LazyJSON` object.
+Returns as a `JSON.Object`.
 
 **`aie`** information about AIE core of the device.
-Returns as a `LazyJSON` object.
+Returns as a `JSON.Object`.
 
 **`aie_shim`** information about AIE shim of the device.
-Returns as a `LazyJSON` object.
+Returns as a `JSON.Object`.
 
 **`dynamic_regions`** information about the xclbin on the device.
-Returns as a `LazyJSON` object.
+Returns as a `JSON.Object`.
 
 **`vmr`** information about vmr on the device.
-Returns as a `LazyJSON` object.
+Returns as a `JSON.Object`.
 
 **Note: The constructor should in general not be called directly! Use [`XRT.device`](@ref) or [`XRT.devices`](@ref) instead!**
 """
@@ -96,51 +96,51 @@ end
 
 module _XRTDeviceInformation
 
-using LazyJSON
+using JSON
 import ..XRT
 
 struct XilinxDeviceInformationElectrical <: XRT.AbstractXilinxDeviceInformation
-    electrical::Union{LazyJSON.Object, Nothing}
+    electrical::Union{JSON.Object{String, Any}, Nothing}
 end
 
 struct XilinxDeviceInformationThermal <: XRT.AbstractXilinxDeviceInformation
-    thermal::Union{LazyJSON.Object, Nothing}
+    thermal::Union{JSON.Object{String, Any}, Nothing}
 end
 
 struct XilinxDeviceInformationMechanical <: XRT.AbstractXilinxDeviceInformation
-    mechanical::Union{LazyJSON.Object, Nothing}
+    mechanical::Union{JSON.Object{String, Any}, Nothing}
 end
 
 struct XilinxDeviceInformationMemory <: XRT.AbstractXilinxDeviceInformation
-    memory::Union{LazyJSON.Object, Nothing}
+    memory::Union{JSON.Object{String, Any}, Nothing}
 end
 
 struct XilinxDeviceInformationPlatform <: XRT.AbstractXilinxDeviceInformation
-    platform::Union{LazyJSON.Object, Nothing}
+    platform::Union{JSON.Object{String, Any}, Nothing}
 end
 
 struct XilinxDeviceInformationPcieInfo <: XRT.AbstractXilinxDeviceInformation
-    pcie_info::Union{LazyJSON.Object, Nothing}
+    pcie_info::Union{JSON.Object{String, Any}, Nothing}
 end
 
 struct XilinxDeviceInformationHost <: XRT.AbstractXilinxDeviceInformation
-    host::Union{LazyJSON.Object, Nothing}
+    host::Union{JSON.Object{String, Any}, Nothing}
 end
 
 struct XilinxDeviceInformationAie <: XRT.AbstractXilinxDeviceInformation
-    aie::Union{LazyJSON.Object, Nothing}
+    aie::Union{JSON.Object{String, Any}, Nothing}
 end
 
 struct XilinxDeviceInformationAieShim <: XRT.AbstractXilinxDeviceInformation
-    aie_shim::Union{LazyJSON.Object, Nothing}
+    aie_shim::Union{JSON.Object{String, Any}, Nothing}
 end
 
 struct XilinxDeviceInformationDynamicRegions <: XRT.AbstractXilinxDeviceInformation
-    dynamic_regions::Union{LazyJSON.Object, Nothing}
+    dynamic_regions::Union{JSON.Object{String, Any}, Nothing}
 end
 
 struct XilinxDeviceInformationVmr <: XRT.AbstractXilinxDeviceInformation
-    vmr::Union{LazyJSON.Object, Nothing}
+    vmr::Union{JSON.Object{String, Any}, Nothing}
 end
 
 end # _XRTDeviceInformation

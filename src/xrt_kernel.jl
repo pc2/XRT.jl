@@ -96,13 +96,9 @@ set_arg!(run::XRT.XRTWrap.Run, index, val::XRT.XRTWrap.BO)
 ```
 
 Set the argument for a kernel at the given index.
-Note, that this is a thin wrapper to the C++ API,
+Note that this is a thin wrapper to the C++ API,
 so the indices start at 0!
 """
-# A buffer object argument goes to the wrapper's own set_arg!(::Run, ::Integer, ::BO)
-# overload, which passes the object itself rather than its address, as the AIE path needs.
-# This scalar fallback matches that overload's `run` type (Run or a CxxRef to one) so it is
-# not more specific there; the buffer overload then wins outright for a buffer object.
 function set_arg!(run::Union{Run, XRTWrap.CxxWrap.CxxWrapCore.CxxRef{<:Run}}, index, val)
     val_array = [val]
     set_arg!(run, index, Base.unsafe_convert(Ptr{Nothing},val_array), sizeof(eltype(val)))

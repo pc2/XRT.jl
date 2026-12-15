@@ -1,11 +1,7 @@
 using Documenter
-using DocThemePC2
 using XRT
 
 const ci = get(ENV, "CI", "") == "true"
-
-@info "Preparing DocThemePC2"
-DocThemePC2.install(@__DIR__)
 
 @info "Generating Documenter.jl site"
 makedocs(;

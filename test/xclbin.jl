@@ -70,6 +70,13 @@ end
 
 end
 
+@testset "Printing" begin
+    for obj in (xclbin, xclbin.kernels[1], xclbin.ips[1], xclbin.kernels[1].args[1], xclbin.mems[1])
+        @test !isempty(sprint(show, MIME"text/plain"(), obj))
+    end
+    @test occursin("Kernels:", sprint(show, MIME"text/plain"(), xclbin))
+end
+
 @testset "Custom Xclbin" begin
     @test XRT.get_kernel_info(path)[1]["name"] == xclbin.kernels[1].name
     @test length(XRT.get_system_info(path)[1]["compute_units"]) == length(xclbin.kernels[1].cus)

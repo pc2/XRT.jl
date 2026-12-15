@@ -41,7 +41,9 @@ end # SectionType
 function get_meta(data)
     start_meta = last(findfirst("XCLBIN_MIRROR_DATA_START", data)) + 1
     end_meta = first(findfirst("XCLBIN_MIRROR_DATA_END", data)) - 1
-    LazyJSON.parse(data[start_meta:end_meta])
+    # Parsed lazily, because the key "section_header" is repeated for every section and
+    # `JSON.parse` would only keep the last one.
+    JSON.lazy(data[start_meta:end_meta])
 end
 
 """
@@ -52,32 +54,39 @@ Get the specified raw section from the bitstream file `xclbin_path`.
 function get_section_string(xclbin_path::String, type::SectionType.Type)
     data = read(xclbin_path, String)
     meta = get_meta(data)
-    for (k, v) in meta
-        if k == "section_header" && parse(Int, v["Kind"]) == Int(type)
-            offset = parse(Int, v["Offset"])
-            size = parse(Int, v["Size"])
+    # `foreach` visits every copy of a repeated key
+    headers = JSON.LazyValue[]
+    foreach(meta) do (k, v)
+        k == "section_header" && push!(headers, v)
+        return nothing
+    end
+    for v in headers
+        header = JSON.parse(v)
+        if parse(Int, header["Kind"]) == Int(type)
+            offset = parse(Int, header["Offset"])
+            size = parse(Int, header["Size"])
             return data[offset+1:offset+size]
         end
     end
-    nothing
+    return nothing
 end
 
 """
 $(TYPEDSIGNATURES)
 
-Get information about contained kernels, instances, arguments and their register offsets as a `LazyJSON` object.
+Get information about contained kernels, instances, arguments and their register offsets as a vector of `JSON.Object`s.
 """
 function get_kernel_info(xclbin_path::String)
-    data = LazyJSON.parse(get_section_string(xclbin_path, SectionType.BUILD_METADATA))
+    data = JSON.parse(get_section_string(xclbin_path, SectionType.BUILD_METADATA))
     data["build_metadata"]["xclbin"]["user_regions"][1]["kernels"]
 end
 
 """
 $(TYPEDSIGNATURES)
 
-Get information about resource utilization and connectivity as a `LazyJSON` object.
+Get information about resource utilization and connectivity as a vector of `JSON.Object`s.
 """
 function get_system_info(xclbin_path::String)
-    data = LazyJSON.parse(get_section_string(xclbin_path, SectionType.SYSTEM_METADATA))
+    data = JSON.parse(get_section_string(xclbin_path, SectionType.SYSTEM_METADATA))
     data["system_diagram_metadata"]["xclbin"]["user_regions"]
 end

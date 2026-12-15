@@ -73,12 +73,12 @@ HBM[1]
 ...
 ```
 
-If the report name is applied to a report object a second time, the corresponding `LazyJSON` object is returned.
+If the report name is applied to a report object a second time, the corresponding `JSON.Object` (from JSON.jl) is returned.
 
 ```Julia
 julia> d.memory.memory
-LazyJSON.Object{Nothing, String}(...):
-  "board" => Object{Nothing, String}("direct_memory_accesses"=>Object{Nothing, …
+JSON.Object{String, Any} with 1 entry:
+  "board" => Object{String, Any}("direct_memory_accesses"=>Object{String, Any}(…
 ```
 
 Using the `device` field, you can always access the wrapped device data type.

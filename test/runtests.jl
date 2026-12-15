@@ -1,7 +1,7 @@
 using Test
 using XRT
 using ArrayAllocators
-using LazyJSON
+using JSON
 using Logging
 
 include("utilities.jl")
@@ -46,6 +46,10 @@ const verbose = "--verbose" in ARGS
         @devices_testset 1 "BOArray" begin
             include("boarray.jl")
         end
+    end
+
+    @testset "Custom Xclbin Parser" begin
+        include("custom_xclbin.jl")
     end
 
     @testset "State" begin

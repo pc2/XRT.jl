@@ -23,27 +23,27 @@ function get_info(device::XRTWrap.Device, param::XRTWrap.DeviceInformationParame
         elseif param == XRTWrap.DeviceInformationParameters.offline
             XRTWrap.get_info_offline(device)
         elseif param == XRTWrap.DeviceInformationParameters.electrical
-            LazyJSON.parse(XRTWrap.get_info_electrical(device))
+            JSON.parse(XRTWrap.get_info_electrical(device))
         elseif param == XRTWrap.DeviceInformationParameters.thermal
-            LazyJSON.parse(XRTWrap.get_info_thermal(device))
+            JSON.parse(XRTWrap.get_info_thermal(device))
         elseif param == XRTWrap.DeviceInformationParameters.mechanical
-            LazyJSON.parse(XRTWrap.get_info_mechanical(device))
+            JSON.parse(XRTWrap.get_info_mechanical(device))
         elseif param == XRTWrap.DeviceInformationParameters.memory
-            LazyJSON.parse(XRTWrap.get_info_memory(device))
+            JSON.parse(XRTWrap.get_info_memory(device))
         elseif param == XRTWrap.DeviceInformationParameters.platform
-            LazyJSON.parse(XRTWrap.get_info_platform(device))
+            JSON.parse(XRTWrap.get_info_platform(device))
         elseif param == XRTWrap.DeviceInformationParameters.pcie_info
-            LazyJSON.parse(XRTWrap.get_info_pcie_info(device))
+            JSON.parse(XRTWrap.get_info_pcie_info(device))
         elseif param == XRTWrap.DeviceInformationParameters.host
-            LazyJSON.parse(XRTWrap.get_info_host(device))
+            JSON.parse(XRTWrap.get_info_host(device))
         elseif param == XRTWrap.DeviceInformationParameters.aie
-            LazyJSON.parse(XRTWrap.get_info_aie(device))
+            JSON.parse(XRTWrap.get_info_aie(device))
         elseif param == XRTWrap.DeviceInformationParameters.aie_shim
-            LazyJSON.parse(XRTWrap.get_info_aie_shim(device))
+            JSON.parse(XRTWrap.get_info_aie_shim(device))
         elseif param == XRTWrap.DeviceInformationParameters.dynamic_regions
-            LazyJSON.parse(XRTWrap.get_info_dynamic_regions(device))
+            JSON.parse(XRTWrap.get_info_dynamic_regions(device))
         elseif param == XRTWrap.DeviceInformationParameters.vmr
-            LazyJSON.parse(XRTWrap.get_info_vmr(device))
+            JSON.parse(XRTWrap.get_info_vmr(device))
         else
             throw(Exception())
         end

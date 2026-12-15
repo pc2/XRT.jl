@@ -111,7 +111,7 @@ In addition to the `XRT.Xclbin` type, XRT.jl comes with a custom parser for the 
 This parser allows extended user-defined inspection of Xclbin files.
 
 The most important functions provided are `get_kernel_info(path)` and `get_system_info(path)` which both take as input a path to the bitstream file.
-The functions extract the JSON data that is encoded in the bitstream and return it as a `LazyJSON` data structure.
+The functions extract the JSON data that is encoded in the bitstream and return it as nested `JSON.Object`s and vectors, as parsed by JSON.jl.
 
 `get_kernel_info(path)` returns data about the implemented compute kernel, such as input parameters, compute instances, memory addresses, and offset.
 `get_system_info(path)` returns information about resource utilization of individual compute units and the available resources on the system.
@@ -122,21 +122,21 @@ For our simple dummy kernel that is also used in the examples, we can get the re
 
 ```Julia
 julia> js = XRT.get_system_info("path/to/communication_PCIE.xclbin")
-1-element LazyJSON.Array{Nothing, String}:
- LazyJSON.Object{Nothing, String}("name" => ...
+1-element Vector{Any}:
+ JSON.Object{String, Any}("name" => ...
 
 julia> js[1]["compute_units"][1]
-LazyJSON.Object{Nothing, String}(...):
+JSON.Object{String, Any} with 10 entries:
   "id"               => "0"
   "kernel_name"      => "dummyKernel"
   "cu_name"          => "dummyKernel"
   "base_address"     => "0x800000"
-  "actual_resources" => Any[Object{Nothing, String}("design_state"=>"routed", "…
+  "actual_resources" => Any[Object{String, Any}("design_state"=>"routed", "…
   "clock_name"       => ""
   "clock_id"         => 0
-  "clocks"           => Any[Object{Nothing, String}("port_name"=>"ap_clk", "id"…
+  "clocks"           => Any[Object{String, Any}("port_name"=>"ap_clk", "id"…
   "reset_port_names" => Any["ap_rst_n"]
-  "slr_resources"    => Any[Object{Nothing, String}("slr_name"=>"SLR0", "resour…
+  "slr_resources"    => Any[Object{String, Any}("slr_name"=>"SLR0", "resour…
 ```
 
 ## Loading an Xclbin onto a Device

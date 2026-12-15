@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+    tags: '*'
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+# The runners have no Xilinx/AMD device, so this runs the tests that need none.
+jobs:
+  test:
+    name: Julia ${{ matrix.julia }} - xrt_jll ${{ matrix.xrt }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        julia:
+          - '1.10'
+          - '1'
+        xrt:
+          - '2.17'
+          - '2.28'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: julia-actions/setup-julia@v2
+        with:
+          version: ${{ matrix.julia }}
+      - uses: julia-actions/cache@v2
+      - name: Select xrt_jll ${{ matrix.xrt }}
+        run: julia --color=yes --project=. -e 'using Pkg; Pkg.add(name="xrt_jll", version="${{ matrix.xrt }}"); Pkg.pin("xrt_jll")'
+      - uses: julia-actions/julia-buildpkg@v1
+      - uses: julia-actions/julia-runtest@v1
+        with:
+          test_args: '--verbose'

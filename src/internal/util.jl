@@ -20,7 +20,10 @@ function utility_cmd(name::AbstractString)
     elseif isdefined(XRTWrap, :xrt_jll)
         for candidate in candidates
             product = Symbol(replace(candidate, "-" => "_"))
-            isdefined(XRTWrap.xrt_jll, product) && return getfield(XRTWrap.xrt_jll, product)()
+            # Older xrt_jll builds, such as 2.17, look for their libraries under
+            # /opt/xilinx/xrt unless XILINX_XRT points to the artifact.
+            isdefined(XRTWrap.xrt_jll, product) && return addenv(getfield(XRTWrap.xrt_jll, product)(),
+                "XILINX_XRT" => XRTWrap.xrt_jll.artifact_dir)
         end
     end
     error("Unknown XRT utility $(name)")

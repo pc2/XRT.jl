@@ -101,7 +101,7 @@ so the indices start at 0!
 """
 function set_arg!(run::Union{Run, XRTWrap.CxxWrap.CxxWrapCore.CxxRef{<:Run}}, index, val)
     val_array = [val]
-    set_arg!(run, index, Base.unsafe_convert(Ptr{Nothing},val_array), sizeof(eltype(val)))
+    GC.@preserve val_array set_arg!(run, index, Base.unsafe_convert(Ptr{Nothing},val_array), sizeof(eltype(val)))
 end
 
 function set_arg!(run::Run, index, val::AbstractBOArray)
@@ -119,7 +119,7 @@ Sets multiple arguments for a kernel beginning at the first argument.
 A kernel argument remains untouched if the new arg at the index is `nothing`.
 """
 function set_args!(run::Run, args...)
-    for (idx, a) in enumerate(args)
+    for (i, a) in enumerate(args)
         if a != nothing
             set_arg!(run, i-1, a)
         end
